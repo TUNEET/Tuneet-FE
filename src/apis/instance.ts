@@ -4,6 +4,11 @@ import { ROUTES } from '@/constants/routes'
 import { clearTokens, getAccessToken, getRefreshToken, setTokens } from '@/utils/auth'
 import { reissue } from './auth'
 
+if (import.meta.env.VITE_DEMO_MODE === 'true') {
+  axios.defaults.adapter = (config) =>
+    import('@/mocks/adapter').then(({ demoAdapter }) => demoAdapter(config))
+}
+
 export const instance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   timeout: 10000,

@@ -15,6 +15,7 @@ import {
   setTokens,
   syncProfileSetupPending,
 } from '@/utils/auth'
+import { IS_DEMO, loginAsDemoUser } from '@/utils/demo'
 import { invalidateRequest } from '@/utils/requestCache'
 import { startYoutubeMusicConnect } from '@/utils/youtubeMusic'
 import * as S from './LoginPage.styles'
@@ -81,6 +82,11 @@ export function LoginPage() {
     loginWithForm(() =>
       navigate(isProfileSetupPending() ? ROUTES.profileSetup : ROUTES.home, { replace: true }),
     )
+  }
+
+  const handleDemoLogin = () => {
+    loginAsDemoUser()
+    navigate(ROUTES.home, { replace: true })
   }
 
   const handleYoutubeMusicConnect = () =>
@@ -164,6 +170,12 @@ export function LoginPage() {
         <img src={youtubeMusicIcon} alt="" width={30} height={30} />
         유튜브 뮤직 연동하기
       </S.YoutubeMusicButton>
+
+      {IS_DEMO && (
+        <S.DemoButton type="button" disabled={isSubmitting} onClick={handleDemoLogin}>
+          데모 계정으로 서비스 둘러보기
+        </S.DemoButton>
+      )}
     </S.Page>
   )
 }

@@ -70,22 +70,35 @@ pnpm dev
 
 ### 환경변수
 
-| 이름                                | 설명                    |
-| ----------------------------------- | ----------------------- |
-| `VITE_API_BASE_URL`                 | 백엔드 API 서버 주소    |
-| `VITE_FIREBASE_API_KEY`             | Firebase 웹 앱 설정     |
-| `VITE_FIREBASE_AUTH_DOMAIN`         | Firebase 웹 앱 설정     |
-| `VITE_FIREBASE_PROJECT_ID`          | Firebase 웹 앱 설정     |
-| `VITE_FIREBASE_STORAGE_BUCKET`      | Firebase 웹 앱 설정     |
-| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase 웹 앱 설정     |
-| `VITE_FIREBASE_APP_ID`              | Firebase 웹 앱 설정     |
-| `VITE_FIREBASE_VAPID_KEY`           | 웹 푸시용 VAPID 공개 키 |
+| 이름                                | 설명                      |
+| ----------------------------------- | ------------------------- |
+| `VITE_API_BASE_URL`                 | 백엔드 API 서버 주소      |
+| `VITE_FIREBASE_API_KEY`             | Firebase 웹 앱 설정       |
+| `VITE_FIREBASE_AUTH_DOMAIN`         | Firebase 웹 앱 설정       |
+| `VITE_FIREBASE_PROJECT_ID`          | Firebase 웹 앱 설정       |
+| `VITE_FIREBASE_STORAGE_BUCKET`      | Firebase 웹 앱 설정       |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase 웹 앱 설정       |
+| `VITE_FIREBASE_APP_ID`              | Firebase 웹 앱 설정       |
+| `VITE_FIREBASE_VAPID_KEY`           | 웹 푸시용 VAPID 공개 키   |
+| `VITE_DEMO_MODE`                    | `true`면 데모 모드로 실행 |
+
+### 데모 모드
+
+백엔드 서버 운영이 종료되어, 배포 버전은 **백엔드 없이 목데이터로 동작하는 데모 모드**로 제공합니다.
+
+- 접속하면 데모 계정(`앙앙이`)으로 바로 로그인됩니다. 다른 계정은 아무 이메일로 가입해 프로필 설정부터 체험할 수 있습니다.
+- 모든 API 요청은 실제 코드(`src/apis`)를 그대로 거친 뒤, axios 어댑터에서 [MSW](https://mswjs.io) 핸들러(`src/mocks`)가 응답합니다. 서비스 워커를 쓰지 않아 PWA 서비스 워커와 부딪히지 않습니다.
+- 피드 작성, 편지, 코멘트, 방, 플레이리스트, 좋아요 등은 실제처럼 동작하며 같은 탭에서는 새로고침해도 유지됩니다. 새 탭에서 열거나 회원 탈퇴하면 처음 상태로 돌아갑니다.
+- 편지를 보내거나 다른 사람 피드에 코멘트를 남기면, 몇 초 뒤 상대가 답장하고 앱 안 알림 카드가 뜹니다. (Firebase 푸시 대신)
+- 방 입장 체험용 초대 코드: `JAZZCAFE` (비밀번호 `0000`)
 
 ### 명령어
 
 ```bash
 pnpm dev                  # 개발 서버 실행
+pnpm dev:demo             # 데모 모드로 개발 서버 실행 (백엔드 불필요)
 pnpm build                # 타입 검사 후 프로덕션 빌드
+pnpm build:demo           # 데모 모드로 프로덕션 빌드
 pnpm preview              # 빌드 결과 미리보기
 pnpm typecheck            # 타입 검사
 pnpm lint                 # 린트 검사 (oxlint)

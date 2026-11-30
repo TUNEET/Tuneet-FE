@@ -1,4 +1,5 @@
 import { deleteFcmToken, registerFcmToken } from '@/apis/notification'
+import { IS_DEMO } from './demo'
 
 const PUSH_ENABLED_KEY = 'pushEnabled'
 
@@ -14,6 +15,10 @@ const canUseWebPush = () =>
   'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window
 
 export async function enablePush(): Promise<EnablePushResult> {
+  if (IS_DEMO) {
+    localStorage.setItem(PUSH_ENABLED_KEY, 'true')
+    return 'enabled'
+  }
   if (!canUseWebPush()) return 'unsupported'
   const permission = await Notification.requestPermission()
   if (permission !== 'granted') return 'denied'
@@ -28,6 +33,10 @@ export async function enablePush(): Promise<EnablePushResult> {
 }
 
 export async function disablePush() {
+  if (IS_DEMO) {
+    localStorage.removeItem(PUSH_ENABLED_KEY)
+    return
+  }
   const { getCurrentFcmToken } = await loadFirebase()
   const token = await getCurrentFcmToken()
   if (token) await deleteFcmToken(token)
@@ -35,7 +44,7 @@ export async function disablePush() {
 }
 
 export async function syncPushToken() {
-  if (!isPushEnabled()) return
+  if (IS_DEMO || !isPushEnabled()) return
   try {
     if (!canUseWebPush()) throw new Error('웹 푸시 미지원')
     const { getCurrentFcmToken } = await loadFirebase()

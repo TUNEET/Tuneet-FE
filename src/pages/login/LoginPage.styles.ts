@@ -75,3 +75,18 @@ export const YoutubeMusicButton = styled.button`
   white-space: nowrap;
   transform: translateX(-50%);
 `
+
+export const DemoButton = styled.button`
+  position: absolute;
+  top: ${shiftTop('80rem', LOGIN_SHIFT)};
+  right: 3rem;
+  left: 3rem;
+  height: 4.6rem;
+  border: 1px solid ${({ theme }) => theme.colors.primary};
+  border-radius: 1rem;
+  background-color: transparent;
+  font-size: ${({ theme }) => theme.fontSize.sm};
+  font-weight: 600;
+  letter-spacing: 0.028rem;
+  color: ${({ theme }) => theme.colors.primary};
+`
