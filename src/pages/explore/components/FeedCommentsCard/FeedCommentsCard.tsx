@@ -11,17 +11,11 @@ import { ReplyPreview } from '../ReplyPreview/ReplyPreview'
 import * as S from './FeedCommentsCard.styles'
 
 type FeedCommentsCardProps = {
-  /** 피드의 코멘트 전체를 볼 때 */
   feedId?: number
-  /** 받은 답장 알림에서, 그 답장이 이어진 코멘트 하나와 주고받은 답장만 볼 때 */
   replyId?: number
   onSelect?: (comment: FeedComment) => void
 }
 
-/**
- * 한 피드에 달린 코멘트 전부를 최신순으로 보여 주고, 각 코멘트에 주고받은 답장은
- * 그 코멘트 아래에 대댓글처럼 붙인다. 누가 보든 같은 내용이 보인다
- */
 export function FeedCommentsCard({ feedId, replyId, onSelect }: FeedCommentsCardProps) {
   const showToast = useToast()
   const [comments, setComments] = useState<FeedComment[] | null>(null)

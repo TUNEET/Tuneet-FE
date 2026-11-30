@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-/** 커서는 보통 마지막 항목 번호(number)지만, 서버가 문자열 nextCursor를 주는 목록도 있다 */
 type CursorPage<T, C> = { items: T[]; hasNext: boolean; nextCursor?: C }
 
 const MAX_EMPTY_PAGES = 5

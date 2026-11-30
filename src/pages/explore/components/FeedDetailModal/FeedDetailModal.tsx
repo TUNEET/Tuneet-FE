@@ -27,13 +27,9 @@ type FeedDetailModalProps = {
   onDelete?: () => void | Promise<void>
   commentable?: boolean
   onAuthorClick?: () => void
-  /** 넘기면 답장 아이콘이 생기고, 누르면 답장 작성 카드로 바뀐다 */
   replyTarget?: ReplyTarget
-  /** 답장을 보낸 뒤 호출된다 */
   onReplied?: () => void
-  /** reply: 처음부터 답장 작성 카드로 연다 */
   initialMode?: 'detail' | 'reply'
-  /** 넘기면 코멘트 전체보기 아이콘이 생기고, 누르면 이 피드에 달린 코멘트를 모아 보여 준다 */
   commentsFeedId?: number
   onClose: () => void
 }
@@ -58,7 +54,6 @@ export function FeedDetailModal({
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const [isCommenting, setIsCommenting] = useState(false)
   const [isViewingComments, setIsViewingComments] = useState(false)
-  // 모아보기에서 누른 코멘트. 닫으면 다시 모아보기 목록으로 돌아간다
   const [openedComment, setOpenedComment] = useState<FeedComment | null>(null)
   const [isReplying, setIsReplying] = useState(initialMode === 'reply' && !!replyTarget)
   const [isDeleting, setIsDeleting] = useState(false)

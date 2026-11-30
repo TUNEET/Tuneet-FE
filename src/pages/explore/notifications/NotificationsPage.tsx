@@ -22,9 +22,7 @@ import { formatTimeAgo } from '@/utils/format'
 type CommentTab = 'received' | 'sent'
 
 const getNotificationId = ({ id }: ReceivedNotification) => id
-// 보낸 코멘트는 서버가 주는 nextCursor로만 다음 페이지를 받는다
 const noCursor = () => undefined
-// 받은 알림은 번호로, 보낸 코멘트·답장은 번호 체계가 달라 key로 구분한다
 const getItemKey = (item: { id: number; key?: string }) => item.key ?? `notification-${item.id}`
 
 const TABS = [
@@ -45,11 +43,9 @@ const TAB_TEXT: Record<CommentTab, { confirm: string; toast: string; empty: stri
   },
 }
 
-/** 받은 코멘트·답장 중 아직 답장하지 않은 것만 답장할 수 있다 */
 function getReplyTarget(
   notification: Partial<ReceivedNotification> & { id: number },
 ): ReplyTarget | undefined {
-  // 받은 코멘트 중 아직 답장하지 않은 것만 답장할 수 있다. 받은 답장에는 다시 답장할 수 없다
   const { kind, isReplied, feedMessageId } = notification
   if (kind !== 'comment' || isReplied || !feedMessageId) return undefined
   return { type: 'comment', feedMessageId }
@@ -95,7 +91,6 @@ export function NotificationsPage() {
           nickname: receiverNickname,
         }))
   const isEmpty = notifications.length === 0
-  // 누른 코멘트를 게시물 상세와 같은 모달로 보여 준다. reply면 바로 답장 작성으로 연다
   const [selection, setSelection] = useState<{ key: string; mode: 'detail' | 'reply' } | null>(null)
   const selected = notifications.find((item) => getItemKey(item) === selection?.key) ?? null
   const isLoading = current.isLoading
@@ -180,7 +175,6 @@ export function NotificationsPage() {
                           type="button"
                           aria-label="답장"
                           onClick={(event) => {
-                            // 카드를 눌렀을 때처럼 상세가 열리지 않게 막고 바로 답장 작성을 연다
                             event.stopPropagation()
                             setSelection({ key: itemKey, mode: 'reply' })
                           }}
@@ -199,7 +193,6 @@ export function NotificationsPage() {
         </S.Section>
       </S.ExploreSheet>
 
-      {/* 받은 답장 알림은 원래 코멘트와 주고받은 답장을 대화로 보여 준다 */}
       {selected &&
       selection &&
       'replyId' in selected &&

@@ -10,7 +10,6 @@ const LOCATION_TERM = TERMS.find(({ id }) => id === 'locationConsent')
 type LocationRequiredModalProps = {
   isAgreed: boolean
   isSubmitting: boolean
-  // agreeNow: 모달에서 동의를 새로 체크했는지
   onGoSettings: (agreeNow: boolean) => void
   onLater: () => void
 }

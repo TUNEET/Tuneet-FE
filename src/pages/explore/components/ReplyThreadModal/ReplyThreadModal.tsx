@@ -9,10 +9,6 @@ type ReplyThreadModalProps = {
   onClose: () => void
 }
 
-/**
- * 받은 답장 알림을 누르면 원래 코멘트와 주고받은 답장을 대댓글로 보여 준다.
- * 그 안의 코멘트·답장을 누르면 상세가 뜨고, 닫으면 다시 대화로 돌아온다
- */
 export function ReplyThreadModal({ replyId, onClose }: ReplyThreadModalProps) {
   const [opened, setOpened] = useState<FeedComment | null>(null)
 

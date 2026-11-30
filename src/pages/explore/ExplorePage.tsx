@@ -28,7 +28,6 @@ const fetchFeedPage = (cursor?: number) =>
 
 export function ExplorePage() {
   const navigate = useNavigate()
-  // 목록을 내리기 시작하면 하단 블러가 글자를 가리지 않게 숨긴다
   const hasScrolled = useHasScrolled()
   const showToast = useToast()
   const { state } = useLocation() as { state: FeedLocationState | null }

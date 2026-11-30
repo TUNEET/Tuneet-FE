@@ -6,16 +6,12 @@ import * as S from './ReplyPreview.styles'
 
 type ReplyPreviewProps = {
   reply: FeedComment
-  /** 코멘트 카드 안에서 들여쓰는 정도 */
   indent: string
-  /** 누르면 답장 상세를 연다 */
   onSelect?: () => void
   onLikeToggle?: () => void
 }
 
-/** 코멘트 카드 안, 코멘트 아래에 대댓글처럼 붙는 받은 답장 */
 export function ReplyPreview({ reply, indent, onSelect, onLikeToggle }: ReplyPreviewProps) {
-  // 답장은 코멘트 카드 안에 있어서, 누를 때 카드(코멘트) 상세가 열리지 않게 막는다
   const handleClick = (event: MouseEvent) => {
     event.stopPropagation()
     onSelect?.()

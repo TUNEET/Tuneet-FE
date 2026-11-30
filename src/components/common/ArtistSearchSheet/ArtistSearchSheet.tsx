@@ -14,7 +14,6 @@ const PAGE_SIZE = 5
 const getArtistImage = ({ artistImage }: ArtistSearchItem) => artistImage
 
 type ArtistSearchSheetProps = {
-  /** false를 돌려주면 추가되지 않은 것으로 보고 '추가되었습니다' 토스트를 띄우지 않는다 */
   onAdd: (artist: ProfileArtist) => boolean | void
   onClose: () => void
   addedIds?: string[]

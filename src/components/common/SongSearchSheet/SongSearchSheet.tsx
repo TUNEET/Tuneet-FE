@@ -43,7 +43,6 @@ type SongSearchSheetProps = {
   variant?: SongSearchSheetVariant
   title?: string
   hiddenTitle?: string
-  /** 이미 고른 곡의 musicId. 넘기지 않으면 이 시트에서 추가한 곡만 추가된 것으로 본다 */
   addedIds?: string[]
 }
 
@@ -125,7 +124,6 @@ export function SongSearchSheet({
                       {song.title} - {song.artist}
                     </span>
                   </S.ResultSong>
-                  {/* 이미 추가된 곡은 플러스를 숨긴다 */}
                   {!isAdded(song.id) && (
                     <S.AddButton
                       type="button"

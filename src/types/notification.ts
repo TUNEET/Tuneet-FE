@@ -20,9 +20,7 @@ export type ReceivedNotification = BaseNotification & {
 }
 
 export type SentNotification = BaseNotification & {
-  /** comment: 남의 피드에 보낸 코멘트, reply: 받은 코멘트에 보낸 답장 */
   kind: 'comment' | 'reply'
-  /** 코멘트와 답장은 번호 체계가 달라 목록 구분은 이 키로 한다 */
   key: string
   receiverNickname: string
 }
@@ -46,7 +44,6 @@ export type NotificationListResponse = {
   hasNext: boolean
 }
 
-/** 코멘트에 주고받은 답장 하나 */
 export type FeedReplyResponse = {
   replyId: number
   senderNickname: string
@@ -56,7 +53,6 @@ export type FeedReplyResponse = {
   createdAt: string
 }
 
-/** 피드 하나에 달린 코멘트 (GET /feeds/{feed-id}/messages). 주고받은 답장도 함께 온다 */
 export type FeedMessageResponse = {
   feedMessageId: number
   senderNickname: string
@@ -67,7 +63,6 @@ export type FeedMessageResponse = {
   replies: FeedReplyResponse[]
 }
 
-/** 받은 답장 상세 (GET /feeds/messages/replies/{reply-id}). 원래 코멘트와 주고받은 답장 전체 */
 export type ReplyDetailResponse = {
   replyId: number
   feedId: number
@@ -84,16 +79,13 @@ export type ReplyDetailResponse = {
 }
 
 export type FeedComment = {
-  /** 목록 구분용 키 (comment-번호 / reply-번호) */
   key: string
   nickname: string
   song: SearchedSong
   message: string
   liked: boolean
   createdAt: string
-  /** 이 코멘트에 주고받은 답장. 대댓글처럼 코멘트 아래에 붙여 보여 준다 */
   replies?: FeedComment[]
 }
 
-/** 답장은 받은 코멘트에 한 번만 보낼 수 있다. 받은 답장에 다시 답장할 수는 없다 */
 export type ReplyTarget = { type: 'comment'; feedMessageId: number }
