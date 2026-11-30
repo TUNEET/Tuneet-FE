@@ -9,15 +9,18 @@ import { GlobalStyle } from '@/styles/GlobalStyle'
 import { theme } from '@/styles/theme'
 import { isLoggedIn } from '@/utils/auth'
 import { reloadOnceForChunkError } from '@/utils/chunkReload'
+import { IS_DEMO, startDemoSession } from '@/utils/demo'
 import { syncPushToken } from '@/utils/push'
 
 window.addEventListener('vite:preloadError', (event) => {
   if (reloadOnceForChunkError()) event.preventDefault()
 })
 
+if (IS_DEMO) startDemoSession()
+
 if (isLoggedIn()) void syncPushToken()
 
-if (import.meta.env.DEV) {
+if (import.meta.env.DEV && !IS_DEMO) {
   void import('@/utils/firebase').then(({ getCurrentFcmToken, listenForegroundMessage }) => {
     Object.assign(window, {
       testFcm: async () => {

@@ -80,7 +80,6 @@ const toSentNotification = ({
 }: SentFeedMessageResponse): SentNotification => {
   const isReply = type === 'REPLY' && replyId !== null
   return {
-    // 코멘트와 답장은 번호 체계가 달라 목록 구분은 key로 한다
     id: isReply ? replyId : feedMessageId,
     key: isReply ? `reply-${replyId}` : `comment-${feedMessageId}`,
     kind: isReply ? 'reply' : 'comment',
@@ -93,7 +92,6 @@ const toSentNotification = ({
   }
 }
 
-/** 보낸 코멘트와 답장 (최신순). 다음 페이지는 서버가 주는 nextCursor로 이어 받는다 */
 export async function getSentFeedMessages(cursor?: string, size = PAGE_SIZE) {
   const { data } = await instance.get<ApiResponse<SentFeedMessageListResponse>>(
     '/api/v1/feeds/messages/sent',

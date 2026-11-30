@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components'
+import styled, { css, keyframes } from 'styled-components'
 
 const shiftUp = (top: number, min: number) =>
   `max(${min}rem, calc(${top}rem + var(--shrink) * 0.5))`
@@ -111,4 +111,44 @@ export const Accent = styled.img`
   width: 1.1rem;
   height: 1rem;
   pointer-events: none;
+`
+
+const float = keyframes`
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.4rem); }
+`
+
+/** 데모 모드에서 캐릭터가 건네는 말풍선. 누르면 데모 계정으로 들어간다 */
+export const DemoBubble = styled.button`
+  position: absolute;
+  bottom: 26rem;
+  left: 18rem;
+  padding: 1.2rem 1.6rem;
+  border-radius: 1.6rem;
+  background-color: ${({ theme }) => theme.colors.surfaceWhite};
+  box-shadow: 0 0.4rem 1.6rem rgba(207, 143, 184, 0.25);
+  font-size: ${({ theme }) => theme.fontSize.sm};
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: 0.028rem;
+  text-align: left;
+  color: ${({ theme }) => theme.colors.primary};
+  animation: ${float} 2.4s ease-in-out infinite;
+
+  /* 캐릭터 쪽을 가리키는 꼬리 */
+  &::before {
+    position: absolute;
+    bottom: 1.4rem;
+    left: -0.6rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 0.2rem;
+    background-color: inherit;
+    transform: rotate(45deg);
+    content: '';
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `

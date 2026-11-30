@@ -69,7 +69,6 @@ export async function deleteFcmToken(token: string) {
   await instance.delete<ApiResponse<unknown>>('/api/v1/notifications/tokens', { data: { token } })
 }
 
-// 노래가 지워졌으면 music이 null로 와서 빈 노래로 채운다
 const toSongOrEmpty = (music: FeedMusicResponse | null) =>
   music ? toSearchedSong(music) : { musicId: '', title: '', artist: '', albumImageUrl: '' }
 
@@ -82,7 +81,6 @@ const toFeedReply = (reply: FeedReplyResponse): FeedComment => ({
   createdAt: reply.createdAt,
 })
 
-/** 피드 하나에 달린 코멘트 전체(최신순)와 각 코멘트에 주고받은 답장(오래된 순) */
 export async function getFeedComments(feedId: number): Promise<FeedComment[]> {
   const { data } = await instance.get<ApiResponse<{ messages: FeedMessageResponse[] }>>(
     `/api/v1/feeds/${feedId}/messages`,
@@ -98,7 +96,6 @@ export async function getFeedComments(feedId: number): Promise<FeedComment[]> {
   }))
 }
 
-/** 받은 답장 알림을 눌렀을 때: 원래 코멘트 하나와 그 코멘트에 주고받은 답장 전체 */
 export async function getReplyThread(replyId: number): Promise<FeedComment[]> {
   const { data } = await instance.get<ApiResponse<ReplyDetailResponse>>(
     `/api/v1/feeds/messages/replies/${replyId}`,
@@ -121,7 +118,6 @@ export async function sendReply(
   target: ReplyTarget,
   body: { musicId: string; replyContent: string },
 ) {
-  // 답장은 받은 코멘트에 한 번만 보낸다 (답장에 다시 답장하는 API는 쓰지 않는다)
   await instance.post<ApiResponse<unknown>>(
     `/api/v1/feeds/messages/${target.feedMessageId}/replies`,
     body,

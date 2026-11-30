@@ -5,6 +5,7 @@ import logo from '@/assets/images/logo.svg'
 import { TermDetailModal } from '@/components/common/TermDetailModal/TermDetailModal'
 import { ROUTES } from '@/constants/routes'
 import { TERMS } from '@/constants/terms'
+import { IS_DEMO, loginAsDemoUser } from '@/utils/demo'
 import * as S from './OnboardingPage.styles'
 import CHARACTER_IMAGE from '@/assets/images/character-onboarding.webp'
 import HEART from '@/assets/images/onboarding-heart.webp'
@@ -15,6 +16,11 @@ export function OnboardingPage() {
   const navigate = useNavigate()
   const [openTermId, setOpenTermId] = useState<TermId | null>(null)
   const openTerm = TERMS.find(({ id }) => id === openTermId)
+
+  const handleDemoLogin = () => {
+    loginAsDemoUser()
+    navigate(ROUTES.home, { replace: true })
+  }
 
   const handleTermClick = (id: TermId) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
@@ -51,6 +57,13 @@ export function OnboardingPage() {
       </S.Links>
       <S.Character src={CHARACTER_IMAGE} alt="" />
       <S.Accent src={HEART} alt="" />
+      {IS_DEMO && (
+        <S.DemoBubble type="button" onClick={handleDemoLogin}>
+          데모 계정으로
+          <br />
+          둘러보기 <span aria-hidden>→</span>
+        </S.DemoBubble>
+      )}
       {openTerm && <TermDetailModal detail={openTerm.detail} onClose={() => setOpenTermId(null)} />}
     </S.Page>
   )

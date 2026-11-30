@@ -8,6 +8,7 @@ import { getMyProfile } from '@/apis/user'
 import { preloadTabPages } from '@/routes/preloadTabPages'
 import type { ReceivedNotification } from '@/types/notification'
 import { getLastSeenCommentId, markCommentSeen } from '@/utils/commentAlert'
+import { IS_DEMO } from '@/utils/demo'
 import { getInviteJoinPath, takePendingInviteCode } from '@/utils/invite'
 import { ALERT_COPY, getAlertDestination, toPushAlert } from '@/utils/pushAlert'
 import type { PushAlert } from '@/utils/pushAlert'
@@ -53,11 +54,16 @@ export function TabLayout() {
   const [pushAlert, setPushAlert] = useState<PushAlert | null>(null)
 
   useEffect(() => {
-    if (!('Notification' in window)) return
+    if (!IS_DEMO && !('Notification' in window)) return
     let unsubscribe: (() => void) | undefined
     let isStale = false
 
-    void import('@/utils/firebase')
+    const loadPushChannel = () =>
+      import.meta.env.VITE_DEMO_MODE === 'true'
+        ? import('@/mocks/demoPush')
+        : import('@/utils/firebase')
+
+    void loadPushChannel()
       .then(({ listenForegroundMessage }) => {
         if (isStale) return
         unsubscribe = listenForegroundMessage((payload) => {
